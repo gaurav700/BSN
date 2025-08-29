@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/book_social_network
+    username: username
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  mail:
+    host: localhost         # service name from compose
+    port: 1025
+    # MailDev doesn't require auth; leave these out or set auth=false
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+          connectiontimeout: 5000
+          timeout: 3000
+          writetimeout: 5000
+        # trust isn't needed since TLS is disabled, but harmless:
+        smtp.trust: "*"
+
+
+application:
+  security:
+    jwt:
+      secret-key: asdfasdasjkdfy8a9ui4jetrgksfd8uiojkgafdgvadfhafsdufhkjaesdfkieuahfsjkdofahekrjs
+      expiration: 8640000
+    mailing:
+      frontend:
+        activation-url: http://localhost:4200/activate-account
